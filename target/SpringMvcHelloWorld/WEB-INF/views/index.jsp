@@ -1,3 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,67 +10,10 @@
         content="SheWear is a London fashion house producing contemporary, affordable luxury ladies clothing, dresses & more.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f2f5;
-            color: #333;
-        }
-        .card {
-            background: #fff;
-            padding: 40px 50px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 500px;
-        }
-        h1 {
-            color: #2e7d32;
-            margin-bottom: 10px;
-        }
-        p.greeting {
-            font-size: 1.4rem;
-            color: #555;
-            margin: 20px 0;
-        }
-        .info {
-            font-size: 0.9rem;
-            color: #888;
-            margin-top: 20px;
-            line-height: 1.6;
-        }
-        a {
-            color: #2e7d32;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h1>Spring MVC Hello World</h1>
-
-        <!-- Display the greeting from the Model -->
-        <p class="greeting">${greeting}</p>
-
-        <p class="info">
-            Try: <a href="${pageContext.request.contextPath}/hello?name=Abiral">/hello?name=Abiral</a>
-        </p>
-    </div>
-</body>
-</html>
 
 <body>
-    
 
     <div class="announcement-bar">
         FREE STANDARD SHIPPING ON ORDERS OVER £100
@@ -82,7 +26,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <a class="navbar-brand mx-auto" href="index.html">SheWear</a>
+            <a class="navbar-brand mx-auto" href="index.jsp">SheWear</a>
 
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav">
@@ -104,12 +48,12 @@
                 </ul>
             </div>
 
-            <div class="nav-icons d-flex align-items-center">
+            <div class="nav-icons d-flex align-items-center gap-2">
                 <a href="#" class="nav-link px-2"><i class="fa-solid fa-magnifying-glass"></i></a>
-                <!-- User icon opens Register modal -->
-                <a href="#" class="nav-link px-2" data-bs-toggle="modal" data-bs-target="#registerModal">
+                <a href="${pageContext.request.contextPath}/signup" class="nav-link px-2">
                     <i class="fa-regular fa-user"></i>
                 </a>
+                <a href="${pageContext.request.contextPath}/signup" class="btn btn-dark btn-sm">Sign Up</a>
                 <a href="#" class="nav-link px-2 position-relative">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
@@ -124,8 +68,7 @@
         style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
         <div class="hero-overlay">
             <h1 class="hero-title">New Season Arrivals</h1>
-            <p class="hero-subtitle">Discover effortless elegance with our latest collection of contemporary designs.
-            </p>
+            <p class="hero-subtitle">Discover effortless elegance with our latest collection of contemporary designs.</p>
             <a href="#" class="btn btn-luxury">Shop The Collection</a>
         </div>
     </section>
@@ -183,6 +126,7 @@
         </div>
     </section>
 
+    <!-- Newsletter Section -->
     <section class="newsletter-section">
         <div class="container">
             <h2 class="newsletter-title">Join The World of SheWear</h2>
@@ -240,64 +184,15 @@
                 </div>
             </div>
             <div class="copyright text-center">
-                <p>Copyright &copy; 2024 SheWear.com. All rights reserved. | <a href="#">Terms &amp; Conditions</a> | <a
-                        href="#">Privacy &amp; Cookies</a></p>
+                <p>Copyright &copy; 2024 SheWear.com. All rights reserved. |
+                    <a href="#">Terms &amp; Conditions</a> | <a href="#">Privacy &amp; Cookies</a>
+                </p>
             </div>
         </div>
     </footer>
 
-    <!-- Register Modal (Bootstrap only, no custom JS) -->
-    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="border-radius:0; border:none;">
-                <div class="modal-header border-0 pb-0">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body px-4 pb-4 pt-0">
-                    <div style="text-align:center; margin-bottom:30px;">
-                        <h2 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:8px;">Create
-                            Account</h2>
-                        <p style="color:#666; font-size:0.9rem;">Register for exclusive benefits and faster checkout.
-                        </p>
-                    </div>
-                    <form action="#" method="POST">
-                        <div class="mb-3">
-                            <label for="mFullName" class="form-label-luxury">Full Name</label>
-                            <input type="text" class="form-control form-luxury" id="mFullName" name="fullName"
-                                placeholder=" " required minlength="3">
-                        </div>
-                        <div class="mb-3">
-                            <label for="mEmail" class="form-label-luxury">Email Address</label>
-                            <input type="email" class="form-control form-luxury" id="mEmail" name="email"
-                                placeholder=" " required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="mPassword" class="form-label-luxury">Password</label>
-                            <input type="password" class="form-control form-luxury" id="mPassword" name="password"
-                                placeholder=" " required minlength="8">
-                        </div>
-                        <div class="mb-3">
-                            <label for="mConfirmPassword" class="form-label-luxury">Confirm Password</label>
-                            <input type="password" class="form-control form-luxury" id="mConfirmPassword"
-                                name="confirmPassword" placeholder=" " required>
-                        </div>
-                        <div class="mb-3 form-check">
-                            <input type="checkbox" class="form-check-input" id="mTerms" required>
-                            <label class="form-check-label" for="mTerms" style="font-size:0.83rem;">
-                                I agree to the <a href="#" class="text-dark">Terms &amp; Conditions</a> and
-                                <a href="#" class="text-dark">Privacy Policy</a>
-                            </label>
-                        </div>
-                        <button type="submit" class="btn btn-luxury" style="width:100%; margin-top:10px;">Register
-                            Now</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="navigation.js"></script>
+    <script src="${pageContext.request.contextPath}/js/navigation.js"></script>
 </body>
 
 </html>
