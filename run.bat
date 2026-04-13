@@ -9,7 +9,7 @@ REM   run.bat restart      Rebuild + Restart Tomcat
 REM ============================================================
 
 set "PROJECT_DIR=%~dp0"
-set "TOMCAT_DIR=C:\Users\Dell\Downloads\apache-tomcat-10.1.52-windows-x64\apache-tomcat-10.1.52"
+set "TOMCAT_DIR=%PROJECT_DIR%apache-tomcat-10.1.52"
 set "CATALINA_HOME=%TOMCAT_DIR%"
 set "WAR_NAME=SpringMvcHelloWorld"
 

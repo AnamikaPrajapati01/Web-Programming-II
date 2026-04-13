@@ -39,4 +39,13 @@
         <property name="suffix" value=".jsp"/>
     </bean>
 
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <!-- Protect only these API routes with the JWT Token checker -->
+            <mvc:mapping path="/api/cart/**"/>
+            
+            <bean class="com.example.security.JwtAuthInterceptor"/>
+        </mvc:interceptor>
+    </mvc:interceptors>
+
 </beans>

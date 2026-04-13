@@ -100,21 +100,9 @@ public class UserController {
         }
     }
 
-    // ==================== REST API ENDPOINTS ====================
+ 
 
-    /**
-     * POST /api/users
-     * Register a new user via JSON (for Postman or AJAX).
-     *
-     * Sample request body:
-     * {
-     *   "firstName": "Anamika",
-     *   "lastName":  "Prajapati",
-     *   "email":     "anamika@example.com",
-     *   "password":  "secret123",
-     *   "phone":     "9876543210"
-     * }
-     */
+
     @PostMapping("/api/users")
     @ResponseBody
     public ResponseEntity<?> createUser(

@@ -28,13 +28,13 @@ public class LoginController {
                               @RequestParam("password") String password,
                               Model model) {
 
-        User user = userService.getUserByEmail(email);
-
-        if (user == null || !user.getPassword().equals(password)) {
+        // BCrypt-aware check via UserService
+        if (!userService.authenticate(email, password)) {
             model.addAttribute("errorMessage", "Invalid email or password.");
             return "Login";
         }
 
+        User user = userService.getUserByEmail(email);
         model.addAttribute("user", user);
         return "UserSummary";
     }

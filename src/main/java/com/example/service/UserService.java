@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.dao.UserDAO;
@@ -25,15 +26,13 @@ public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
 
     private final UserDAO userDAO;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UserService(UserDAO userDAO) {
         this.userDAO = userDAO;
     }
 
-    /**
-     * Register a new user.
-     * Throws IllegalArgumentException if the email is already in use.
-     */
+
     public User registerUser(String firstName, String lastName, String email, String password, String phone) {
         logger.info("Registering new user: firstName={}, email={}", firstName, email);
 
@@ -42,7 +41,9 @@ public class UserService {
             throw new IllegalArgumentException("An account with this email already exists.");
         }
 
-        UserDTO dto = new UserDTO(firstName, lastName, email, password, phone != null ? phone : "");
+        // Hash the password with BCrypt before persisting
+        String hashedPassword = passwordEncoder.encode(password);
+        UserDTO dto = new UserDTO(firstName, lastName, email, hashedPassword, phone != null ? phone : "");
         UserDTO saved = userDAO.save(dto);
 
         logger.info("User registered successfully with id: {}", saved.getId());
@@ -93,6 +94,23 @@ public class UserService {
             return null;
         }
         return toUser(result);
+    }
+
+    /**
+     * Authenticate a user by email and raw password.
+     * Uses BCrypt to compare the raw password against the stored hash.
+     */
+    public boolean authenticate(String email, String rawPassword) {
+        UserDTO dto = userDAO.findByEmail(email);
+        if (dto == null) {
+            logger.warn("Authentication failed - no user found with email: {}", email);
+            return false;
+        }
+        boolean match = passwordEncoder.matches(rawPassword, dto.getPassword());
+        if (!match) {
+            logger.warn("Authentication failed - wrong password for email: {}", email);
+        }
+        return match;
     }
 
     /** Delete a user by id. Returns true if deleted, false if not found. */
