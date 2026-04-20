@@ -63,14 +63,17 @@
                         <td>Email</td>
                         <td>${user.email}</td>
                     </tr>
-                    <% if (request.getAttribute("user") != null &&
-                           ((com.example.model.User)request.getAttribute("user")).getPhone() != null &&
-                           !((com.example.model.User)request.getAttribute("user")).getPhone().isBlank()) { %>
+                    <% if (request.getAttribute("user") != null) {
+                           Object u = request.getAttribute("user");
+                           String ph = null;
+                           if (u instanceof com.example.model.User) ph = ((com.example.model.User)u).getPhone();
+                           if (ph != null && !ph.isBlank()) { %>
                     <tr>
                         <td>Phone</td>
                         <td>${user.phone}</td>
                     </tr>
-                    <% } %>
+                    <%     }
+                       } %>
                 </table>
 
                 <a href="${pageContext.request.contextPath}/" class="btn-home">

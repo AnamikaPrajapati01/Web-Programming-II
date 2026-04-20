@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import jakarta.annotation.PostConstruct;
 
 import com.example.dao.UserDAO;
 import com.example.dto.UserDTO;
@@ -30,6 +31,22 @@ public class UserService {
 
     public UserService(UserDAO userDAO) {
         this.userDAO = userDAO;
+    }
+
+    /**
+     * Initialize default data after the bean is created.
+     * Ensures the Gatling test user exists.
+     */
+    @PostConstruct
+    public void init() {
+        try {
+            if (userDAO.findByEmail("gatling@example.com") == null) {
+                registerUser("Gatling", "User", "gatling@example.com", "gatlingpass123", "1234567890");
+                logger.info("Created default Gatling test user");
+            }
+        } catch (Exception e) {
+            logger.error("Failed to initialize default user: {}", e.getMessage());
+        }
     }
 
 

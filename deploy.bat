@@ -1,4 +1,5 @@
 @echo off
+set "CATALINA_HOME=C:\Users\Dell\Downloads\apache-tomcat-10.1.52-windows-x64\apache-tomcat-10.1.52"
 
 call mvn clean package
 if %ERRORLEVEL% neq 0 (
@@ -7,6 +8,6 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
-copy /Y "target\SpringMvcHelloWorld.war" "C:\Users\Dell\Downloads\apache-tomcat-10.1.52-windows-x64\apache-tomcat-10.1.52\webapps\SpringMvcHelloWorld.war"
+copy /Y "target\SpringMvcHelloWorld.war" "%CATALINA_HOME%\webapps\SpringMvcHelloWorld.war"
 
-call "C:\Users\Dell\Downloads\apache-tomcat-10.1.52-windows-x64\apache-tomcat-10.1.52\bin\catalina.bat" run
+call "%CATALINA_HOME%\bin\catalina.bat" run

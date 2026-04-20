@@ -5,6 +5,7 @@ com\example\service\EmployeeService.class
 com\example\model\Employee.class
 com\example\controller\EmployeeController.class
 com\example\controller\UserController.class
+com\example\controller\HomeController.class
 com\example\dao\UserDAOImpl.class
 com\example\dto\EmployeeDTO.class
 com\example\security\JwtUtil.class
