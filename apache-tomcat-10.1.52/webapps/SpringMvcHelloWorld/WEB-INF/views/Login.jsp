@@ -195,10 +195,12 @@
         
         form.addEventListener('submit', async (e) => {
             e.preventDefault(); // Stop standard form submission
+            console.log('Form submitted - checking validity...');
             
             if (!form.checkValidity()) { 
                 e.stopPropagation(); 
                 form.classList.add('was-validated');
+                console.warn('Form validation failed!');
                 return;
             }
             
@@ -208,22 +210,33 @@
             const btn = document.getElementById('submitBtn');
             const originalBtnHtml = btn.innerHTML;
             
+            console.log('Form is valid - preparing API call...');
+            console.log('Email:', email);
+            console.log('API endpoint:', '${pageContext.request.contextPath}/api/auth/login');
+            
             // UI Loading state
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Signing in...';
             btn.disabled = true;
 
             try {
                 // Call the auth API
-                const response = await fetch('${pageContext.request.contextPath}/api/auth/login', {
+                const apiUrl = '${pageContext.request.contextPath}/api/auth/login';
+                console.log('Sending fetch request to:', apiUrl);
+                
+                const response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: email, password: password })
                 });
+                
+                console.log('API Response Status:', response.status);
 
                 const data = await response.json();
+                console.log('API Response Data:', data);
 
                 if (response.ok && data.status === 'success') {
                     // Success! Save JWT token to browser storage
+                    console.log('Login successful, saving token...');
                     localStorage.setItem('shewear_token', data.token);
                     
                     // Show success on button temporarily
@@ -236,6 +249,7 @@
                     }, 1000);
                 } else {
                     // Handle API failure response
+                    console.error('Login failed:', data.message);
                     showError(data.message || 'Invalid email or password.');
                     resetButton();
                 }

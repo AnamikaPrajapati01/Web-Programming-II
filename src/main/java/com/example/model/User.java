@@ -37,6 +37,8 @@ public class User {
     @Pattern(regexp = "^(\\d{10})?$", message = "Phone number must be exactly 10 digits (or leave blank)")
     private String phone;
 
+    private String role = "USER"; // Default role
+
     // No-argument constructor — required by Jackson to convert JSON into this object
     public User() {
     }
@@ -69,4 +71,7 @@ public class User {
 
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 }

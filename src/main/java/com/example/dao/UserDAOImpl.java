@@ -39,7 +39,8 @@ public class UserDAOImpl implements UserDAO {
             rs.getString("last_name"),
             rs.getString("email"),
             rs.getString("password"),
-            rs.getString("phone")
+            rs.getString("phone"),
+            rs.getString("role")
     );
 
     public UserDAOImpl(JdbcTemplate jdbcTemplate) {
@@ -60,6 +61,8 @@ public class UserDAOImpl implements UserDAO {
                 "phone      VARCHAR(10)" +
                 ")"
             );
+            // Ensure role column exists if the table was created previously without it
+            jdbcTemplate.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(50) DEFAULT 'USER'");
             logger.info("User table initialized successfully");
         } catch (Exception e) {
             logger.error("Failed to initialize user table: {}", e.getMessage(), e);
@@ -69,7 +72,7 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public UserDTO save(UserDTO user) {
-        String sql = "INSERT INTO users (first_name, last_name, email, password, phone) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO users (first_name, last_name, email, password, phone, role) VALUES (?, ?, ?, ?, ?, ?)";
         try {
             KeyHolder keyHolder = new GeneratedKeyHolder();
             jdbcTemplate.update(connection -> {
@@ -79,6 +82,7 @@ public class UserDAOImpl implements UserDAO {
                 ps.setString(3, user.getEmail());
                 ps.setString(4, user.getPassword());
                 ps.setString(5, user.getPhone() != null ? user.getPhone() : "");
+                ps.setString(6, user.getRole() != null ? user.getRole() : "USER");
                 return ps;
             }, keyHolder);
 
@@ -128,9 +132,10 @@ public class UserDAOImpl implements UserDAO {
     public UserDTO update(Long id, UserDTO user) {
         try {
             int rows = jdbcTemplate.update(
-                "UPDATE users SET first_name = ?, last_name = ?, email = ?, password = ?, phone = ? WHERE id = ?",
+                "UPDATE users SET first_name = ?, last_name = ?, email = ?, password = ?, phone = ?, role = ? WHERE id = ?",
                 user.getFirstName(), user.getLastName(), user.getEmail(),
-                user.getPassword(), user.getPhone() != null ? user.getPhone() : "", id
+                user.getPassword(), user.getPhone() != null ? user.getPhone() : "",
+                user.getRole() != null ? user.getRole() : "USER", id
             );
             if (rows == 0) return null;
             user.setId(id);

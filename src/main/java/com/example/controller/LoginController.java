@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.model.User;
 import com.example.service.UserService;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 @RequestMapping("/login")
 public class LoginController {
@@ -26,6 +29,7 @@ public class LoginController {
     @PostMapping
     public String handleLogin(@RequestParam("email")    String email,
                               @RequestParam("password") String password,
+                              HttpServletRequest request,
                               Model model) {
 
         // BCrypt-aware check via UserService
@@ -35,7 +39,10 @@ public class LoginController {
         }
 
         User user = userService.getUserByEmail(email);
-        model.addAttribute("user", user);
-        return "UserSummary";
+        
+        HttpSession session = request.getSession();
+        session.setAttribute("loggedInUser", user);
+
+        return "redirect:/products";
     }
 }

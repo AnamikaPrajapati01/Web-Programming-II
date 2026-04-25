@@ -15,26 +15,29 @@ public class UserDTO {
     private String email;
     private String password;
     private String phone;
+    private String role;
 
     public UserDTO() {}
 
     /** Used when creating a NEW user (id is not yet known). */
-    public UserDTO(String firstName, String lastName, String email, String password, String phone) {
+    public UserDTO(String firstName, String lastName, String email, String password, String phone, String role) {
         this.firstName = firstName;
         this.lastName  = lastName;
         this.email     = email;
         this.password  = password;
         this.phone     = phone;
+        this.role      = role;
     }
 
     /** Used when reading an EXISTING user from the database. */
-    public UserDTO(Long id, String firstName, String lastName, String email, String password, String phone) {
+    public UserDTO(Long id, String firstName, String lastName, String email, String password, String phone, String role) {
         this.id        = id;
         this.firstName = firstName;
         this.lastName  = lastName;
         this.email     = email;
         this.password  = password;
         this.phone     = phone;
+        this.role      = role;
     }
 
     // Getters and Setters
@@ -57,9 +60,12 @@ public class UserDTO {
     public String getPhone()                  { return phone; }
     public void   setPhone(String v)          { this.phone = v; }
 
+    public String getRole()                   { return role; }
+    public void   setRole(String v)           { this.role = v; }
+
     @Override
     public String toString() {
         return "UserDTO{id=" + id + ", firstName='" + firstName + "', lastName='" + lastName +
-               "', email='" + email + "', phone='" + phone + "'}";
+               "', email='" + email + "', role='" + role + "', phone='" + phone + "'}";
     }
 }

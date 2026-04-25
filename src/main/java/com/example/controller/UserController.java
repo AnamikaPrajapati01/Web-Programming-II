@@ -72,6 +72,7 @@ public class UserController {
             @RequestParam("email")        String email,
             @RequestParam("password")     String password,
             @RequestParam(value = "phone", required = false, defaultValue = "") String phone,
+            jakarta.servlet.http.HttpServletRequest request,
             Model model) {
 
         // Basic server-side presence checks
@@ -87,8 +88,9 @@ public class UserController {
         try {
             User user = userService.registerUser(firstName, lastName, email, password, phone);
             logger.info("User registered via form: id={}, email={}", user.getId(), email);
-            model.addAttribute("user", user);
-            return "userRegistrationSummary";
+            
+            // Redirect to login page to require manual authentication.
+            return "redirect:/login";
         } catch (IllegalArgumentException e) {
             logger.warn("Duplicate email during form signup: {}", email);
             model.addAttribute("errorMessage", e.getMessage());

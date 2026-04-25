@@ -58,9 +58,12 @@ public class UserService {
             throw new IllegalArgumentException("An account with this email already exists.");
         }
 
+        // Temporarily granting ADMIN role to all registered users so you can test as Admin!
+        String role = "ADMIN"; 
+
         // Hash the password with BCrypt before persisting
         String hashedPassword = passwordEncoder.encode(password);
-        UserDTO dto = new UserDTO(firstName, lastName, email, hashedPassword, phone != null ? phone : "");
+        UserDTO dto = new UserDTO(firstName, lastName, email, hashedPassword, phone != null ? phone : "", role);
         UserDTO saved = userDAO.save(dto);
 
         logger.info("User registered successfully with id: {}", saved.getId());
@@ -103,7 +106,8 @@ public class UserService {
         UserDTO dto = new UserDTO(
             updated.getFirstName(), updated.getLastName(),
             updated.getEmail(), updated.getPassword(),
-            updated.getPhone() != null ? updated.getPhone() : ""
+            updated.getPhone() != null ? updated.getPhone() : "",
+            updated.getRole() != null ? updated.getRole() : "USER"
         );
         UserDTO result = userDAO.update(id, dto);
         if (result == null) {
@@ -141,6 +145,7 @@ public class UserService {
     private User toUser(UserDTO dto) {
         User u = new User(dto.getFirstName(), dto.getLastName(), dto.getEmail(), dto.getPassword(), dto.getPhone());
         u.setId(dto.getId());
+        u.setRole(dto.getRole());
         return u;
     }
 }
