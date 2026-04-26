@@ -45,7 +45,7 @@ public class HelloController {
      */
     @GetMapping("/")
     public String home() {
-        return "index"; // Renders index.jsp
+        return "redirect:/home"; 
     }
 
     /**

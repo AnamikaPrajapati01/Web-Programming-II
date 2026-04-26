@@ -40,12 +40,21 @@ public class UserService {
     @PostConstruct
     public void init() {
         try {
+            // Seed the default ADMIN account
+            if (userDAO.findByEmail("admin@shewear.com") == null) {
+                String hashedPassword = passwordEncoder.encode("admin123");
+                UserDTO adminDto = new UserDTO("Admin", "SheWear", "admin@shewear.com",
+                        hashedPassword, "9800000000", "ADMIN");
+                userDAO.save(adminDto);
+                logger.info("Created default ADMIN account: admin@shewear.com / admin123");
+            }
+            // Keep the Gatling test user (regular user role)
             if (userDAO.findByEmail("gatling@example.com") == null) {
                 registerUser("Gatling", "User", "gatling@example.com", "gatlingpass123", "1234567890");
                 logger.info("Created default Gatling test user");
             }
         } catch (Exception e) {
-            logger.error("Failed to initialize default user: {}", e.getMessage());
+            logger.error("Failed to initialize default users: {}", e.getMessage());
         }
     }
 
@@ -58,8 +67,9 @@ public class UserService {
             throw new IllegalArgumentException("An account with this email already exists.");
         }
 
-        // Temporarily granting ADMIN role to all registered users so you can test as Admin!
-        String role = "ADMIN"; 
+        // All self-registered users get the USER role by default.
+        // Use the seeded admin@shewear.com account for ADMIN access.
+        String role = "USER";
 
         // Hash the password with BCrypt before persisting
         String hashedPassword = passwordEncoder.encode(password);

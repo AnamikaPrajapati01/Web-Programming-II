@@ -43,6 +43,6 @@ public class LoginController {
         HttpSession session = request.getSession();
         session.setAttribute("loggedInUser", user);
 
-        return "redirect:/products";
+        return "redirect:/home";
     }
 }

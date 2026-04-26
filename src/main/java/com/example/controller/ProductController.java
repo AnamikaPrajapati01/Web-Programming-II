@@ -25,22 +25,6 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-    @GetMapping
-    public String viewProducts(HttpServletRequest request, Model model) {
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("loggedInUser") == null) {
-            return "redirect:/login"; // Must be logged in to view products
-        }
-
-        User user = (User) session.getAttribute("loggedInUser");
-        model.addAttribute("user", user);
-
-        List<Product> products = productService.getAllProducts();
-        model.addAttribute("products", products);
-
-        return "productSummary"; // Will dispatch to /WEB-INF/views/productSummary.jsp
-    }
-
     @PostMapping("/add")
     public String addProduct(
             @RequestParam("name") String name,
@@ -58,7 +42,7 @@ public class ProductController {
         User user = (User) session.getAttribute("loggedInUser");
         if (!"ADMIN".equals(user.getRole())) {
             // Not authorized
-            return "redirect:/products";
+            return "redirect:/home";
         }
 
         try {
@@ -67,7 +51,7 @@ public class ProductController {
             model.addAttribute("errorMessage", "Failed to add product: " + e.getMessage());
         }
 
-        return "redirect:/products";
+        return "redirect:/home";
     }
 
     @PostMapping("/delete")
@@ -82,6 +66,6 @@ public class ProductController {
             productService.deleteProduct(id);
         }
 
-        return "redirect:/products";
+        return "redirect:/home";
     }
 }

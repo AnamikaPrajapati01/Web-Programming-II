@@ -190,89 +190,14 @@
             p.type = vis ? 'password' : 'text';
             i.className = vis ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
         });
-        // Bootstrap validation and API Login implementation
+        // Bootstrap validation
         const form = document.getElementById('loginForm');
-        
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault(); // Stop standard form submission
-            console.log('Form submitted - checking validity...');
-            
+        form.addEventListener('submit', function(e) {
             if (!form.checkValidity()) { 
+                e.preventDefault();
                 e.stopPropagation(); 
-                form.classList.add('was-validated');
-                console.warn('Form validation failed!');
-                return;
             }
-            
-            // Get form values
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const btn = document.getElementById('submitBtn');
-            const originalBtnHtml = btn.innerHTML;
-            
-            console.log('Form is valid - preparing API call...');
-            console.log('Email:', email);
-            console.log('API endpoint:', '${pageContext.request.contextPath}/api/auth/login');
-            
-            // UI Loading state
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Signing in...';
-            btn.disabled = true;
-
-            try {
-                // Call the auth API
-                const apiUrl = '${pageContext.request.contextPath}/api/auth/login';
-                console.log('Sending fetch request to:', apiUrl);
-                
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: email, password: password })
-                });
-                
-                console.log('API Response Status:', response.status);
-
-                const data = await response.json();
-                console.log('API Response Data:', data);
-
-                if (response.ok && data.status === 'success') {
-                    // Success! Save JWT token to browser storage
-                    console.log('Login successful, saving token...');
-                    localStorage.setItem('shewear_token', data.token);
-                    
-                    // Show success on button temporarily
-                    btn.innerHTML = '<i class="fa-solid fa-check me-2"></i>Success!';
-                    btn.style.background = '#28a745';
-                    
-                    // Using traditional POST fallback to get UserSummary page populated for now
-                    setTimeout(() => {
-                        window.location.href = '${pageContext.request.contextPath}/home';
-                    }, 1000);
-                } else {
-                    // Handle API failure response
-                    console.error('Login failed:', data.message);
-                    showError(data.message || 'Invalid email or password.');
-                    resetButton();
-                }
-            } catch (err) {
-                console.error("Login API Error:", err);
-                showError('Could not reach the server. Please try again later.');
-                resetButton();
-            }
-            
-            function resetButton() {
-                btn.innerHTML = originalBtnHtml;
-                btn.disabled = false;
-            }
-            
-            function showError(msg) {
-                // Remove existing alert if there is one
-                const existingAlert = document.querySelector('.alert-error');
-                if (existingAlert) existingAlert.remove();
-                
-                // Add new alert message
-                const alertHtml = '<div class="alert-error"><i class="fa-solid fa-circle-exclamation"></i><span>' + msg + '</span></div>';
-                document.querySelector('.card-body-inner').insertAdjacentHTML('afterbegin', alertHtml);
-            }
+            form.classList.add('was-validated');
         });
     </script>
 </body>
